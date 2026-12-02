@@ -12,7 +12,8 @@ Proyek Pengembangan Aplikasi Mobile (IF25-22017) — Teknik Informatika ITERA.
 - `Tugas1` — Checkpoint Minggu 1 (inisialisasi proyek KMP, nama tema, info platform `expect`/`actual`, identitas pengembang).
 - `Tugas2` — Checkpoint Minggu 2 (model data `Pengeluaran`, `KategoriPengeluaran`, `StatusPengeluaran`, `Sumber<T>`, `SumberPengeluaranPalsu`, runner konsol, dan unit test).
 - `Tugas3` — Checkpoint Minggu 3 (layar daftar `LazyColumn`, 12 data contoh, `KartuPengeluaran`, `LabelStatusPengeluaran`, pengolahan koleksi `filter` + `sortedByDescending`, dan FAB `+`).
-- `main` — versi gabungan terbaru hingga Checkpoint 3.
+- `Tugas4` — Checkpoint Minggu 4 (form tambah pengeluaran stateless `KolomTeks`, `FormPengeluaranUiState`, `FormPengeluaranViewModel`, `PenyimpananPengeluaran` dengan `StateFlow`, dan integrasi ke layar daftar).
+- `main` — versi gabungan terbaru hingga Checkpoint 4.
 
 ## Checkpoint Minggu 1
 - Inisialisasi proyek Kotlin Multiplatform (Android, iOS, Desktop) dengan Compose Multiplatform.
@@ -47,8 +48,20 @@ Pantau: #1 Makan siang kantin BKL - Rp18000 [Makan & Minum] (2026-12-02) | Dibat
 
 ![Tangkapan Layar Checkpoint 3 Desktop](screenshots/checkpoint3_desktop.png)
 
+## Checkpoint Minggu 4
+- Penyimpanan terpusat `PenyimpananPengeluaran.kt` menggunakan `MutableStateFlow` private dan `StateFlow` publik agar daftar transaksi otomatis diperbarui.
+- Komponen input stateless `KolomTeks.kt` yang dipakai ulang untuk judul, nominal, metode pembayaran, dan catatan (state hoisting).
+- Arsitektur MVVM di `FormPengeluaranUiState.kt`, `FormPengeluaranViewModel.kt`, dan `FormPengeluaranScreen.kt` dengan validasi judul minimal 3 karakter serta nominal angka lebih dari 0 sebelum tombol simpan aktif.
+- Pengujian validasi dan penambahan data pada `FormPengeluaranViewModelTest.kt`.
+
+### Tangkapan Layar Form Tambah Pengeluaran
+![Tangkapan Layar Form Checkpoint 4](screenshots/checkpoint4_form.png)
+
+### Tangkapan Layar Daftar Setelah Data Ditambahkan
+![Tangkapan Layar Daftar Baru Checkpoint 4](screenshots/checkpoint4_daftar_baru.png)
+
 ## Pembagian Kerja
-- **Ripaldy Saputra Lumbantoruan (`123140179`)**: Inisialisasi proyek KMP, perancangan model data & sumber `Flow`, penyusunan antarmuka `LazyColumn` Compose Multiplatform, pengujian unit test, dan dokumentasi `README.md`.
+- **Ripaldy Saputra Lumbantoruan (`123140179`)**: Inisialisasi proyek KMP, model data & sumber `Flow`, layar daftar `LazyColumn`, form tambah berbasis MVVM + `StateFlow`, pengujian unit test, dan dokumentasi `README.md`.
 
 ## Cara Menjalankan
 - **Desktop:**
