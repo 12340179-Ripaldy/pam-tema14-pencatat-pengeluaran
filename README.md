@@ -8,6 +8,12 @@ Proyek Pengembangan Aplikasi Mobile (IF25-22017) — Teknik Informatika ITERA.
 - **Anggota:**
   - **Ripaldy Saputra Lumbantoruan** — NIM `123140179` *(Ketua & Pengembang)*
 
+## Struktur Branch
+- `Tugas1` — Checkpoint Minggu 1 (inisialisasi proyek KMP, nama tema, info platform `expect`/`actual`, identitas pengembang).
+- `Tugas2` — Checkpoint Minggu 2 (model data `Pengeluaran`, `KategoriPengeluaran`, `StatusPengeluaran`, `Sumber<T>`, `SumberPengeluaranPalsu`, runner konsol, dan unit test).
+- `Tugas3` — Checkpoint Minggu 3 (layar daftar `LazyColumn`, 12 data contoh, `KartuPengeluaran`, `LabelStatusPengeluaran`, pengolahan koleksi `filter` + `sortedByDescending`, dan FAB `+`).
+- `main` — versi gabungan terbaru hingga Checkpoint 3.
+
 ## Checkpoint Minggu 1
 - Inisialisasi proyek Kotlin Multiplatform (Android, iOS, Desktop) dengan Compose Multiplatform.
 - Judul aplikasi sesuai Tema 14 lengkap dengan informasi platform melalui `expect` dan `actual` (`getPlatform()`).
@@ -24,10 +30,7 @@ Proyek Pengembangan Aplikasi Mobile (IF25-22017) — Teknik Informatika ITERA.
   - `interface Sumber<T>` dan `SumberPengeluaranPalsu` menggunakan `delay` dan `Flow` perubahan status dengan `copy(status = ...)`.
 - Runner konsol `MainRunner.kt` dan unit test `SumberPengeluaranTest.kt`.
 
-### Pembagian Kerja
-- **Ripaldy Saputra Lumbantoruan (`123140179`)**: Model data (`Pengeluaran`, `KategoriPengeluaran`, `StatusPengeluaran`), kontrak `Sumber<T>` & `SumberPengeluaranPalsu`, runner konsol, pengujian unit test, dan dokumentasi `README.md`.
-
-### Contoh Keluaran Konsol
+### Contoh Keluaran Konsol (Checkpoint 2)
 ```text
 Ambil: #1 Makan siang kantin BKL - Rp18000 [Makan & Minum] (2026-12-02) | Draf
 Pantau: #1 Makan siang kantin BKL - Rp18000 [Makan & Minum] (2026-12-02) | Draf
@@ -35,12 +38,24 @@ Pantau: #1 Makan siang kantin BKL - Rp18000 [Makan & Minum] (2026-12-02) | Terca
 Pantau: #1 Makan siang kantin BKL - Rp18000 [Makan & Minum] (2026-12-02) | Dibatalkan: Salah input nominal
 ```
 
+## Checkpoint Minggu 3
+- Daftar 12 data contoh di `shared/src/commonMain/kotlin/id/ac/itera/pencatatpengeluaran/data/DataContohPengeluaran.kt`.
+- Komponen UI di `shared/src/commonMain/kotlin/id/ac/itera/pencatatpengeluaran/ui/`:
+  - `LabelStatusPengeluaran.kt` — lencana warna status berdasarkan `StatusPengeluaran`.
+  - `KartuPengeluaran.kt` — kartu transaksi reusable dengan format Rupiah, kategori, tanggal, catatan/struk, serta parameter `ringkas` dan `onKlik`.
+  - `LayarDaftarPengeluaran.kt` — layar utama dengan ringkasan total pengeluaran aktif, `LazyColumn` ber-`key`, pengolahan koleksi (`filter` mengecualikan status `Dibatalkan` dan `sortedByDescending` mengurutkan transaksi terbaru di atas), serta `FloatingActionButton` `+`.
+
+![Tangkapan Layar Checkpoint 3 Desktop](screenshots/checkpoint3_desktop.png)
+
+## Pembagian Kerja
+- **Ripaldy Saputra Lumbantoruan (`123140179`)**: Inisialisasi proyek KMP, perancangan model data & sumber `Flow`, penyusunan antarmuka `LazyColumn` Compose Multiplatform, pengujian unit test, dan dokumentasi `README.md`.
+
 ## Cara Menjalankan
 - **Desktop:**
   ```bash
   ./gradlew :desktopApp:run
   ```
-- **Unit Test Checkpoint 2:**
+- **Unit Test:**
   ```bash
   ./gradlew :shared:jvmTest
   ```
